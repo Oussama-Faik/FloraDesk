@@ -32,21 +32,29 @@
         <!--Navbar-->
         <header class="grid grid-cols-4 mt-5 gap-2 pb-5">
             <div class="col-span-2">
-                <input id="recherche-input" type="text" placeholder="rechercher" class="border border-black bg-gray-100 rounded-lg w-full ">
+                <input id="recherche-input" type="text" placeholder="rechercher"
+                    class="border border-black bg-gray-100 rounded-lg w-full ">
             </div>
             <div class="flex">
-                <select name="filtrer" id="select-filter" class="border border-black rounded-lg flex justify-self-start">
+                <select name="filtrer" id="select-filter"
+                    class="border border-black rounded-lg flex justify-self-start">
                     <option value="filtrer">filtrer</option>
-                    <option value="categorie">categorie</option>
+                    <option value="categorie">categorie
+                    <option value="">a</option>
+                    <option value="">b</option>
+                    <option value="">c</option>
+                    </option>
                     <option value="nomaz">nom:A/Z</option>
                     <option value="nomza">nom:Z/A</option>
                     <option value="prixcroissant">prix:croissant</option>
                     <option value="prixdecroissant">prix:decroissant</option>
                     <option value="qantiteenstoque">quantite en stoque</option>
                 </select>
+
+
             </div>
             <div>
-                <button class="bg-green-500 rounded-lg text-white px-3 py-2"><span>Ajouter</span></button>
+                <button id="ajouter-bouton" class="bg-green-500 rounded-lg text-white px-3 py-2"><span>Ajouter</span></button>
             </div>
         </header>
         <!--Weather-->
@@ -98,73 +106,64 @@
 
         </div>
         <!--Cards-->
-       <div id="cards-container" class="grid grid-cols-3 gap-4"> 
-            <!-- <article class="flex justify-center">
-                <div class="border border-black  w-full h-fit rounded-lg flex flex-col shadow-lg overflow-hidden">
-                    <img src="https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=600&q=80"
-                        alt="" class=" h-50 w-50 object-cover w-full">
-                    <h2 class="font-bold">name</h2>
-                    <span>scientificName</span>
-                    <span>quantity</span>
-                    <span class="text-green-600 font-semibold">price</span>
-                    <div>
-                        <button class="bg-gray-200 rounded-lg"><span>✎</span></button>
-                        <button class="bg-red-200 rounded-lg"><span>🗑️</span></button>
-                    </div>
-                </div>
-            </article>
+        <div id="cards-container" class="grid grid-cols-3 gap-4">
 
-
-            <article class="flex justify-center">
-                <div class="border border-black  w-full h-fit rounded-lg flex flex-col shadow-lg overflow-hidden">
-                    <img src="https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=600&q=80"
-                        alt="" class=" h-50 w-50 object-cover w-full">
-                    <h2 class="font-bold">name</h2>
-                    <span>scientificName</span>
-                    <span>quantity</span>
-                    <span class="text-green-600 font-semibold">price</span>
-                    <div>
-                        <button class="bg-gray-200 rounded-lg"><span>✎</span></button>
-                        <button class="bg-red-200 rounded-lg"><span>🗑️</span></button>
-                    </div>
-
-                </div>
-            </article>
-
-
-            <article class="flex justify-center">
-                <div class="border border-black  w-full h-fit rounded-lg flex flex-col shadow-lg overflow-hidden">
-                    <img src="https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=600&q=80"
-                        alt="" class=" h-50 w-50 object-cover w-full">
-                    <h2 class="font-bold">name</h2>
-                    <span>scientificName</span>
-                    <span>quantity</span>
-                    <span class="text-green-600 font-semibold">price</span>
-                    <div>
-                        <button class="bg-gray-200 rounded-lg"><span>✎</span></button>
-                        <button class="bg-red-200 rounded-lg"><span>🗑️</span></button>
-                    </div>
-
-                </div>
-            </article>
-
-
-            <article class="flex justify-center">
-                <div class="border border-black  w-full h-fit rounded-lg flex flex-col shadow-lg overflow-hidden">
-                    <img src="https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=600&q=80"
-                        alt="" class=" h-50 w-50 object-cover w-full">
-                    <h2 class="font-bold">name</h2>
-                    <span>scientificName</span>
-                    <span>quantity</span>
-                    <span class="text-green-600 font-semibold">price</span>
-                    <div>
-                        <button class="bg-gray-200 rounded-lg"><span>✎</span></button>
-                        <button class="bg-red-200 rounded-lg"><span>🗑️</span></button>
-                    </div>
-
-                </div>
-            </article> -->
         </div>
+        <!--Ajouter Plant-->
+        <div id="ajouter-formulaire" class="fixed inset-0 z-50 bg-black/60 flex justify-center items-center hidden ">
+            <div
+                class="bg-white border border-black w-full w-full h-fit rounded-lg flex flex-col shadow-lg ">
+
+                <form class="p-4 flex flex-col gap-2" name="ajouter-form">
+                    <label for="">name</label>
+                    <input type="text" name="namePlant" placeholder=" " class="border border-gray-300">
+                    <label for="">scientific name</label>
+                    <input type="text" name="scientificname" placeholder=" "  class="border border-gray-300">
+                    <label for="">category</label>
+                    <input type="text" name="category" placeholder=" " class="border border-gray-300">
+                    <label for="">exposition</label>
+                    <input type="text" name="exposition" placeholder=" " class="border border-gray-300">
+                    <label for="">watering</label>
+                    <input type="text" name="watering" placeholder=" " class="border border-gray-300">
+                    <label for="">quantity</label>
+                    <input type="text" name="quantity" placeholder=" " class="border border-gray-300">
+                    <label for="">price</label>
+                    <input type="text" name="price" placeholder=" " class="border border-gray-300">
+                    <button id="enregistrerplant" type="submit" class="bg-blue-500 text-white">Ajouter</button>
+
+                </form>
+            </div>
+        </div>
+        </div>
+
+        <!--End Ajouter Plant-->
+        <!-- Editing Form -->
+        <!-- <div class="fixed inset-0 z-50 bg-black/60 flex justify-center items-center ">
+    <div class="bg-white border border-black w-full w-full h-fit rounded-lg flex flex-col shadow-lg hidden">
+       
+        <form class="p-4 flex flex-col gap-2" id="edit-form">
+            <label for="">name</label>
+            <input type="text" name="namePlant" placeholder=" " class="border border-gray-300">
+             <label for="">scientific name</label>
+            <input type="text" placeholder=" " class="border border-gray-300">
+             <label for="">category</label>
+            <input type="text" placeholder=" " class="border border-gray-300">
+            <label for="">exposition</label>
+            <input type="text" placeholder=" " class="border border-gray-300">
+            <label for="">watering</label>
+            <input type="text" placeholder=" " class="border border-gray-300">
+            <label for="">quantity</label>
+            <input type="text" placeholder=" " class="border border-gray-300">
+            <label for="">price</label>
+            <input type="text" placeholder=" " class="border border-gray-300">
+            <button class="bg-blue-500 text-white">Enregitrer</button>
+                
+        </form>
+        </div>
+    </div>
+</div> -->
+
+        <!-- End Editing Form -->
     </main>
     <script src="script.js"></script>
 

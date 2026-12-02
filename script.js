@@ -1,6 +1,11 @@
 const cardscontainer = document.getElementById("cards-container");
 const recherche = document.getElementById("recherche-input");
 const filter = document.getElementById("select-filter");
+const editform = document.getElementById("edit-form");
+const ajouterbouton = document.getElementById("ajouter-bouton");
+const ajouterformulaire = document.getElementById("ajouter-formulaire");
+const enregistrerplant = document.getElementById("enregistrerplant");
+
 let data;
 async function getData() {
   const response = await fetch("data/plants.json");
@@ -11,6 +16,36 @@ async function getData() {
   console.log(data);
 }
 getData();
+
+function openajouterform(ajouter) {
+  ajouterbouton.addEventListener("click", () => {
+    ajouterformulaire.classList.remove("hidden");
+
+    console.log("hiiii");
+  });
+}
+openajouterform();
+function ajouter() {
+  const form = document.forms["ajouter-form"];
+  let name = form.namePlant.value;
+  let scientifiqueName = form.scientificname.value;
+  let category = form.category.value;
+  let exposition = form.exposition.value;
+  let watering = form.watering.value;
+  let quantity = form.quantity.value;
+  let price = form.price.value;
+
+  const newUser = {
+    name,
+    scientifiqueName,
+    category,
+    exposition,
+    watering,
+    quantity,
+    price,
+  };
+  data.push(newUser);
+}
 
 //* display cards
 function diplayCards(array) {
@@ -50,13 +85,15 @@ function diplayCards(array) {
     const editbouton = document.createElement("button");
     editbouton.className = "bg-gray-200 rounded-lg";
     const editboutoncontent = document.createElement("span");
+    editbouton.dataset.id = element.id;
     editboutoncontent.textContent = "✎";
     editbouton.appendChild(editboutoncontent);
     const deletebouton = document.createElement("button");
+    deletebouton.dataset.id = element.id;
     const deleteboutoncontent = document.createElement("span");
     deleteboutoncontent.textContent = "🗑️";
     deletebouton.appendChild(deleteboutoncontent);
-    deletebouton.className = "bg-red-200 rounded-lg";
+    deletebouton.className = "delete-btn bg-red-200 rounded-lg";
     divboutons.append(editbouton, deletebouton);
     div.append(
       image,
@@ -86,12 +123,12 @@ searching();
 //TODO: filter
 function filtering() {
   filter.addEventListener("change", () => {
-    console.log(filter.value)
+    console.log(filter.value);
     if (filter.value == "filtrer") {
       cardscontainer.innerHTML = "";
       diplayCards(data);
     } else if (filter.value == "nomaz") {
-        console.log("si")
+      console.log("si");
       const filteraz = data.sort((a, z) => a.name.localeCompare(z.name));
       cardscontainer.innerHTML = "";
       diplayCards(filteraz);
@@ -111,3 +148,23 @@ function filtering() {
   });
 }
 filtering();
+
+function Supprimer() {
+  cardscontainer.addEventListener("click", (e) => {
+    const deletebutton = e.target.closest(".delete-btn");
+    console.log(deletebutton);
+    if (deletebutton) {
+      cardscontainer.innerHTML = "";
+      const id = deletebutton.dataset.id;
+      let array = data.filter((element) => element.id != id);
+      data = array;
+      diplayCards(array);
+    }
+  });
+}
+
+Supprimer();
+
+function modifier() {
+  editform.namePlant;
+}
