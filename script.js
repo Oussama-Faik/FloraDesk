@@ -17,15 +17,14 @@ async function getData() {
 }
 getData();
 
-function openajouterform(ajouter) {
-  ajouterbouton.addEventListener("click", () => {
-    ajouterformulaire.classList.remove("hidden");
+ajouterbouton.addEventListener("click", () => {
+  ajouterformulaire.classList.remove("hidden");
+  console.log("hiiii");
+});
 
-    console.log("hiiii");
-  });
-}
-openajouterform();
-function ajouter() {
+ajouterformulaire.addEventListener("submit", (e) => {
+    console.log(111)
+    e.preventDefault()
   const form = document.forms["ajouter-form"];
   let name = form.namePlant.value;
   let scientifiqueName = form.scientificname.value;
@@ -45,7 +44,14 @@ function ajouter() {
     price,
   };
   data.push(newUser);
-}
+  cardscontainer.innerHTML=""
+  diplayCards(data)
+});
+
+enregistrerplant.addEventListener("click",()=>{
+    console.log(101)
+    ajouterformulaire.classList.add("hidden");
+})
 
 //* display cards
 function diplayCards(array) {
