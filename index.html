@@ -39,11 +39,13 @@
                 <select name="filtrer" id="select-filter"
                     class="border border-black rounded-lg flex justify-self-start">
                     <option value="filtrer">filtrer</option>
-                    <option value="categorie">categorie
-                    <option value="">a</option>
-                    <option value="">b</option>
-                    <option value="">c</option>
-                    </option>
+                    <option value="categorie">categorie :</option>
+                    <option value="planteornementale">Plante ornementale</option>
+                    <option value="plantedinterieur">Plante d'intérieur</option>
+                    <option value="aromatique">Aromatique</option>
+                    <option value="arbrefruitier">Arbre fruitier</option>
+                    <option value="succulente">Succulente</option>
+                    
                     <option value="nomaz">nom:A/Z</option>
                     <option value="nomza">nom:Z/A</option>
                     <option value="prixcroissant">prix:croissant</option>
@@ -54,7 +56,8 @@
 
             </div>
             <div>
-                <button id="ajouter-bouton" class="bg-green-500 rounded-lg text-white px-3 py-2"><span>Ajouter</span></button>
+                <button id="ajouter-bouton"
+                    class="bg-green-500 rounded-lg text-white px-3 py-2"><span>Ajouter</span></button>
             </div>
         </header>
         <!--Weather-->
@@ -111,14 +114,13 @@
         </div>
         <!--Ajouter Plant-->
         <div id="ajouter-formulaire" class="fixed inset-0  bg-black/60 flex justify-center items-center hidden ">
-            <div
-                class="bg-white border border-black w-full w-full h-fit rounded-lg flex flex-col shadow-lg ">
+            <div class="bg-white border border-black w-full w-full h-fit rounded-lg flex flex-col shadow-lg ">
 
                 <form class="p-4 flex flex-col gap-2" name="ajouter-form">
                     <label for="">name</label>
                     <input type="text" name="namePlant" placeholder=" " class="border border-gray-300">
                     <label for="">scientific name</label>
-                    <input type="text" name="scientificname" placeholder=" "  class="border border-gray-300">
+                    <input type="text" name="scientificname" placeholder=" " class="border border-gray-300">
                     <label for="">category</label>
                     <input type="text" name="category" placeholder=" " class="border border-gray-300">
                     <label for="">exposition</label>
@@ -137,32 +139,41 @@
         </div>
 
         <!--End Ajouter Plant-->
-        <!-- Editing Form -->
-        <!-- <div class="fixed inset-0 z-50 bg-black/60 flex justify-center items-center ">
-    <div class="bg-white border border-black w-full w-full h-fit rounded-lg flex flex-col shadow-lg hidden">
-       
-        <form class="p-4 flex flex-col gap-2" id="edit-form">
-            <label for="">name</label>
-            <input type="text" name="namePlant" placeholder=" " class="border border-gray-300">
-             <label for="">scientific name</label>
-            <input type="text" placeholder=" " class="border border-gray-300">
-             <label for="">category</label>
-            <input type="text" placeholder=" " class="border border-gray-300">
-            <label for="">exposition</label>
-            <input type="text" placeholder=" " class="border border-gray-300">
-            <label for="">watering</label>
-            <input type="text" placeholder=" " class="border border-gray-300">
-            <label for="">quantity</label>
-            <input type="text" placeholder=" " class="border border-gray-300">
-            <label for="">price</label>
-            <input type="text" placeholder=" " class="border border-gray-300">
-            <button class="bg-blue-500 text-white">Enregitrer</button>
-                
-        </form>
-        </div>
-    </div>
-</div> -->
+        <!-- EDIT FORM -->
+        <div id="edit-form-container" class="fixed inset-0 bg-black/60 flex justify-center items-center hidden">
 
+            <div class="bg-white w-full h-fit rounded-lg shadow-lg">
+
+                <form id="edit-form" class="p-4 flex flex-col gap-2" name="editing-forms">
+
+                    <label>name</label>
+                    <input type="text" name="namePlant" class="border">
+
+                    <label>scientific name</label>
+                    <input type="text" name="scientificname" class="border">
+
+                    <label>category</label>
+                    <input type="text" name="category" class="border">
+
+                    <label>exposition</label>
+                    <input type="text" name="exposition" class="border">
+
+                    <label>watering</label>
+                    <input type="text" name="watering" class="border">
+
+                    <label>quantity</label>
+                    <input type="text" name="quantity" class="border">
+
+                    <label>price</label>
+                    <input type="text" name="price" class="border">
+
+                    <button id="modifier-plant" class="bg-blue-500 text-white">
+                        Modifier
+                    </button>
+
+                </form>
+            </div>
+        </div>
         <!-- End Editing Form -->
     </main>
     <script src="script.js"></script>
