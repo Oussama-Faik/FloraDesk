@@ -182,6 +182,16 @@ function filtering() {
       cardscontainer.innerHTML = "";
       diplayCards(succulente);
     }
+    else if (filter.value == "quantiteenstoquecroissant") {
+      const quantiteenstoquecroissant = filteredData.sort((a, b) => a.quantity - b.quantity);
+      cardscontainer.innerHTML = "";
+      diplayCards(quantiteenstoquecroissant);
+    }
+    else if (filter.value == "quantiteenstoquedecroissant") {
+      const quantiteenstoquedecroissant = filteredData.sort((a, b) => b.quantity - a.quantity);
+      cardscontainer.innerHTML = "";
+      diplayCards(quantiteenstoquedecroissant);
+    }
   });
 }
 
