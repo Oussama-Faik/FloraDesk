@@ -1,18 +1,19 @@
+
 const cardscontainer = document.getElementById("cards-container");
 const recherche = document.getElementById("recherche-input");
 const filter = document.getElementById("select-filter");
-const editform = document.getElementById("edit-form");
 const ajouterbouton = document.getElementById("ajouter-bouton");
 const ajouterformulaire = document.getElementById("ajouter-formulaire");
-const enregistrerplant = document.getElementById("enregistrerplant");
 const form = document.forms["ajouter-form"];
 const divEditForm = document.getElementById("edit-form-container");
 const editFormContainer = document.forms["editing-forms"];
 const modifierPlant = document.getElementById("modifier-plant");
-console.log(editFormContainer);
+
 let data = [];
 
-// GET DATA
+let editedItem;
+
+// ================== GET DATA ====================
 
 async function getData() {
   const response = await fetch("data/plants.json");
@@ -22,32 +23,31 @@ async function getData() {
   const test = await response.json();
 
   data = test.plants;
+  console.log(data)
 
   diplayCards(data);
-  console.log(data);
 }
 
 getData();
 
-//  OPEN FORM
+// ================ OPEN FORM ================
 
 ajouterbouton.addEventListener("click", () => {
   ajouterformulaire.classList.remove("hidden");
 });
 
-//ADD PLANT
+// ============= ADD PLANT ================
 
 function ajouter(newUser) {
   data.unshift(newUser);
 
-  cardscontainer.innerHTML = "";
   diplayCards(data);
 
   ajouterformulaire.classList.add("hidden");
   form.reset();
 }
 
-//DISPLAY CARDS
+// ============== DISPLAY CARDS ============
 
 function diplayCards(array) {
   cardscontainer.innerHTML = "";
@@ -55,42 +55,58 @@ function diplayCards(array) {
   array.forEach((element) => {
     const article = document.createElement("article");
     article.className = "flex justify-center";
+
     const div = document.createElement("div");
     div.className =
       "border border-gray-200 w-full h-fit rounded-lg flex flex-col shadow-lg overflow-hidden";
+
     const image = document.createElement("img");
     image.className = "h-50 w-full object-cover";
     image.src = element.image;
+
     const name = document.createElement("h2");
     name.className = "font-bold";
     name.textContent = element.name;
+
     const scientifiquename = document.createElement("span");
     scientifiquename.textContent = `scientifique name: ${element.scientificName}`;
+
     const category = document.createElement("span");
     category.textContent = `category: ${element.category}`;
+
     const exposition = document.createElement("span");
     exposition.textContent = `exposition: ${element.exposition}`;
+
     const watering = document.createElement("span");
     watering.textContent = `watering: ${element.watering}`;
+
     const quantity = document.createElement("span");
     quantity.textContent = `quantity: ${element.quantity}`;
+
     const price = document.createElement("span");
-    price.textContent = `${element.price}`;
+    price.textContent = element.price;
     price.className = "text-green-600 font-semibold";
+
     const divboutons = document.createElement("div");
+
     const editbouton = document.createElement("button");
     editbouton.className = "edit-btn bg-gray-200 rounded-lg";
     editbouton.dataset.id = element.id;
+
     const editboutoncontent = document.createElement("span");
     editboutoncontent.textContent = "✎";
     editbouton.appendChild(editboutoncontent);
+
     const deletebouton = document.createElement("button");
     deletebouton.dataset.id = element.id;
     deletebouton.className = "delete-btn bg-red-200 rounded-lg";
+
     const deleteboutoncontent = document.createElement("span");
     deleteboutoncontent.textContent = "🗑️";
     deletebouton.appendChild(deleteboutoncontent);
+
     divboutons.append(editbouton, deletebouton);
+
     div.append(
       image,
       name,
@@ -100,96 +116,112 @@ function diplayCards(array) {
       quantity,
       watering,
       price,
-      divboutons,
+      divboutons
     );
+
     article.appendChild(div);
     cardscontainer.appendChild(article);
   });
 }
 
-// *SEARCH
+// ================= SEARCH ==================
 
 function searching() {
   recherche.addEventListener("input", () => {
     const searchResult = data.filter((element) =>
-      element.name.toLowerCase().includes(recherche.value.toLowerCase()),
+      element.name.toLowerCase().includes(recherche.value.toLowerCase())
     );
+
     diplayCards(searchResult);
   });
 }
 
 searching();
 
-//!FILTER
+// =============== FILTER =================
 
 function filtering() {
   filter.addEventListener("change", () => {
     let filteredData = [...data];
+
     if (filter.value == "filtrer") {
       diplayCards(filteredData);
+
     } else if (filter.value == "nomaz") {
-      const filteraz = filteredData.sort((a, z) =>
-        a.name.localeCompare(z.name),
+      const filteraz = filteredData.sort((a, b) =>
+        a.name.localeCompare(b.name)
       );
-      cardscontainer.innerHTML = "";
+
       diplayCards(filteraz);
+
     } else if (filter.value == "nomza") {
-      const filterza = filteredData.sort((a, z) =>
-        z.name.localeCompare(a.name),
+      const filterza = filteredData.sort((a, b) =>
+        b.name.localeCompare(a.name)
       );
-      cardscontainer.innerHTML = "";
+
       diplayCards(filterza);
+
     } else if (filter.value == "prixcroissant") {
       const prixcroissant = filteredData.sort(
-        (a, z) => Number(a.price) - Number(z.price),
+        (a, b) => Number(a.price) - Number(b.price)
       );
-      cardscontainer.innerHTML = "";
+
       diplayCards(prixcroissant);
+
     } else if (filter.value == "prixdecroissant") {
       const prixdecroissant = filteredData.sort(
-        (a, z) => Number(z.price) - Number(a.price),
+        (a, b) => Number(b.price) - Number(a.price)
       );
-      cardscontainer.innerHTML = "";
+
       diplayCards(prixdecroissant);
+
     } else if (filter.value == "planteornementale") {
       const plantOrmentale = filteredData.filter(
-        (element) => element.category == "Plante ornementale",
+        (element) => element.category == "Plante ornementale"
       );
-      cardscontainer.innerHTML = "";
+
       diplayCards(plantOrmentale);
+
     } else if (filter.value == "plantedinterieur") {
       const plantDinterieur = filteredData.filter(
-        (element) => element.category == "Plante d'intérieur",
+        (element) => element.category == "Plante d'intérieur"
       );
-      cardscontainer.innerHTML = "";
+
       diplayCards(plantDinterieur);
+
     } else if (filter.value == "aromatique") {
       const plantAromatique = filteredData.filter(
-        (element) => element.category == "Aromatique",
+        (element) => element.category == "Aromatique"
       );
-      cardscontainer.innerHTML = "";
+
       diplayCards(plantAromatique);
+
     } else if (filter.value == "arbrefruitier") {
       const arbreFruitier = filteredData.filter(
-        (element) => element.category == "Arbre fruitier",
+        (element) => element.category == "Arbre fruitier"
       );
-      cardscontainer.innerHTML = "";
+
       diplayCards(arbreFruitier);
+
     } else if (filter.value == "succulente") {
       const succulente = filteredData.filter(
-        (element) => element.category == "Succulente",
+        (element) => element.category == "Succulente"
       );
-      cardscontainer.innerHTML = "";
+
       diplayCards(succulente);
-    }
-    else if (filter.value == "quantiteenstoquecroissant") {
-      const quantiteenstoquecroissant = filteredData.sort((a, b) => a.quantity - b.quantity);
-      cardscontainer.innerHTML = "";
+
+    } else if (filter.value == "quantiteenstoquecroissant") {
+      const quantiteenstoquecroissant = filteredData.sort(
+        (a, b) => a.quantity - b.quantity
+      );
+
       diplayCards(quantiteenstoquecroissant);
-    }
-    else if (filter.value == "quantiteenstoquedecroissant") {
-      const quantiteenstoquedecroissant = filteredData.sort((a, b) => b.quantity - a.quantity);
-      cardscontainer.innerHTML = "";
+
+    } else if (filter.value == "quantiteenstoquedecroissant") {
+      const quantiteenstoquedecroissant = filteredData.sort(
+        (a, b) => b.quantity - a.quantity
+      );
+
       diplayCards(quantiteenstoquedecroissant);
     }
   });
@@ -197,7 +229,7 @@ function filtering() {
 
 filtering();
 
-//!DELETE
+// ============== DELETE ================
 
 function Supprimer() {
   cardscontainer.addEventListener("click", (e) => {
@@ -215,9 +247,7 @@ function Supprimer() {
 
 Supprimer();
 
-//!EDIT
-
-let editedItem;
+// ================ EDIT =================
 
 cardscontainer.addEventListener("click", (e) => {
   const editing = e.target.closest(".edit-btn");
@@ -238,8 +268,12 @@ cardscontainer.addEventListener("click", (e) => {
     editFormContainer.price.value = editedItem.price;
   }
 });
+
+// ============== UPDATE PLANT ================
+
 modifierPlant.addEventListener("click", (e) => {
   e.preventDefault();
+
   const newObjet = {
     name: editFormContainer.namePlant.value,
     scientificName: editFormContainer.scientificname.value,
@@ -249,9 +283,11 @@ modifierPlant.addEventListener("click", (e) => {
     quantity: editFormContainer.quantity.value,
     price: editFormContainer.price.value,
   };
-  console.log(55555555555555);
-  const originalObjet = data.find((element) => element.id == editedItem.id);
-  console.log("002211");
+
+  const originalObjet = data.find(
+    (element) => element.id == editedItem.id
+  );
+
   originalObjet.name = newObjet.name;
   originalObjet.scientificName = newObjet.scientificName;
   originalObjet.category = newObjet.category;
@@ -259,14 +295,22 @@ modifierPlant.addEventListener("click", (e) => {
   originalObjet.watering = newObjet.watering;
   originalObjet.quantity = newObjet.quantity;
   originalObjet.price = newObjet.price;
-  cardscontainer.innerHTML = "";
+
   divEditForm.classList.add("hidden");
+
   diplayCards(data);
 });
-//!FORM VALIDATION
+
+// ================== FORM VALIDATION ================
 
 function formValidation() {
-  const regexPattern = /^(?!\s*$).+/;
+  const nameRegex = /^[A-Za-zÀ-ÿ\s]{3,30}$/;
+  const scientifiqueNameRegex = /^[A-Za-zÀ-ÿ\s]{3,50}$/;
+  const categoryRegex = /^(?!\s*$).+/;
+  const expositionRegex = /^(?!\s*$).+/;
+  const wateringRegex = /^(?!\s*$).+/;
+  const quantityRegex = /^[1-9]\d*$/;
+  const priceRegex = /^\d+(\.\d{1,2})?$/;
 
   let name = form.namePlant.value;
   let scientifiqueName = form.scientificname.value;
@@ -277,15 +321,16 @@ function formValidation() {
   let price = form.price.value;
 
   if (
-    regexPattern.test(name) &&
-    regexPattern.test(scientifiqueName) &&
-    regexPattern.test(category) &&
-    regexPattern.test(exposition) &&
-    regexPattern.test(watering) &&
-    regexPattern.test(quantity) &&
-    regexPattern.test(price)
+    nameRegex.test(name) &&
+    scientifiqueNameRegex.test(scientifiqueName) &&
+    categoryRegex.test(category) &&
+    expositionRegex.test(exposition) &&
+    wateringRegex.test(watering) &&
+    quantityRegex.test(quantity) &&
+    priceRegex.test(price)
   ) {
     const newUser = {
+      id: Date.now(),
       name,
       scientificName: scientifiqueName,
       category,
@@ -295,17 +340,15 @@ function formValidation() {
       price,
       image: "",
     };
-    console.log(newUser);
+
     ajouter(newUser);
-    console.log(data);
-  } else {
-    console.log("3mer kolchi");
   }
 }
 
-//  SUBMIT FORM
+//  ================= SUBMIT FORM ==================
 
 form.addEventListener("submit", (e) => {
   e.preventDefault();
+
   formValidation();
 });
