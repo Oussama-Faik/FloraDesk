@@ -1,0 +1,30 @@
+##  Project Overview
+This project is a simple application for managing a plant store. It allows users to view available plants, add new plants, edit their information, and delete them.
+
+The main goal of this project is to practice JavaScript concepts, especially DOM manipulation, arrays, and events.
+
+##  Features
+
+- **Display Plants:** Fetch plant data from the `plants.json` file and display it as cards.
+- **Add Plant:** Add a new plant after validating the entered information.
+- **Edit Plant:** Update the information of an existing plant.
+- **Delete Plant:** Remove a plant from the list.
+- **Search:** Search for plants using their common name or scientific name.
+- **Sorting and Filtering:** Sort plants by name, price, or quantity, and filter them by category.
+- **Store Statistics:** Display the total number of plants, total stock quantity, and total financial value.
+- **Low Stock Alert:** Display a warning when a plant's quantity is 5 or less.
+- **Weather:** Search for a city and display its temperature, wind speed, and rainfall.
+
+##  Technologies Used
+
+- HTML5
+- Tailwind CSS
+- JavaScript (ES6)
+- Fetch API
+- JSON
+- Regular Expressions (Regex)
+- Open-Meteo API
+
+##  What I Learned
+
+Through this project, I practiced working with arrays, creating HTML elements using the DOM, handling events, validating user input with Regex, and fetching data from an external API.
