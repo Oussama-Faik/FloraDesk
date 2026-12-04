@@ -23,22 +23,8 @@ async function getData() {
 
   data = test.plants;
   diplayCards(data);
-
-  // ============== STATS ===================
-  const nombreDeReference = document.getElementById("reference");
-  nombreDeReference.textContent = data.length;
-
-  const quantiteEnstoque = document.getElementById("quantite");
-  quantiteEnstoque.textContent = data.reduce(
-    (acc, next) => acc + next.quantity,
-    0,
-  );
-
-  const valeurFinanciere = document.getElementById("finance");
-  valeurFinanciere.textContent = data.reduce(
-    (acc, next) => acc + next.quantity * next.price,
-    0,
-  );
+  updateStats()
+  
 }
 
 getData();
@@ -58,6 +44,27 @@ function ajouter(newUser) {
 
   ajouterformulaire.classList.add("hidden");
   form.reset();
+  updateStats()
+}
+
+// ============== UPDATE STATS ===================
+
+function updateStats() {
+  const nombreDeReference = document.getElementById("reference");
+  const quantiteEnstoque = document.getElementById("quantite");
+  const valeurFinanciere = document.getElementById("finance");
+
+  nombreDeReference.textContent = data.length;
+
+  quantiteEnstoque.textContent = data.reduce(
+    (acc, next) => acc + Number(next.quantity),
+    0,
+  );
+
+  valeurFinanciere.textContent = data.reduce(
+    (acc, next) => acc + Number(next.quantity) * Number(next.price),
+    0,
+  );
 }
 
 // ============== DISPLAY CARDS ============
@@ -257,6 +264,7 @@ function Supprimer() {
       data = data.filter((element) => element.id != id);
 
       diplayCards(data);
+      updateStats()
     }
   });
 }
@@ -313,6 +321,7 @@ modifierPlant.addEventListener("click", (e) => {
   divEditForm.classList.add("hidden");
 
   diplayCards(data);
+  updateStats()
 });
 
 // ================== FORM VALIDATION ================
