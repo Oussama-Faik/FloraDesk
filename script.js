@@ -72,6 +72,13 @@ function diplayCards(array) {
     const div = document.createElement("div");
     div.className =
       "border border-gray-200 w-full h-fit rounded-lg flex flex-col shadow-lg overflow-hidden";
+    if (element.quantity <= 5) {
+      const divBadge = document.createElement("div");
+      divBadge.textContent = "Stock critique";
+      divBadge.className =
+        "bg-red-100 text-red-600 text-sm font-semibold px-3 py-2 w-full";
+      div.append(divBadge);
+    }
 
     const image = document.createElement("img");
     image.className = "h-50 w-full object-cover";
