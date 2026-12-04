@@ -1,4 +1,3 @@
-
 const cardscontainer = document.getElementById("cards-container");
 const recherche = document.getElementById("recherche-input");
 const filter = document.getElementById("select-filter");
@@ -23,9 +22,23 @@ async function getData() {
   const test = await response.json();
 
   data = test.plants;
-  console.log(data)
-
   diplayCards(data);
+
+  // ============== STATS ===================
+  const nombreDeReference = document.getElementById("reference");
+  nombreDeReference.textContent = data.length;
+
+  const quantiteEnstoque = document.getElementById("quantite");
+  quantiteEnstoque.textContent = data.reduce(
+    (acc, next) => acc + next.quantity,
+    0,
+  );
+
+  const valeurFinanciere = document.getElementById("finance");
+  valeurFinanciere.textContent = data.reduce(
+    (acc, next) => acc + next.quantity * next.price,
+    0,
+  );
 }
 
 getData();
@@ -116,7 +129,7 @@ function diplayCards(array) {
       quantity,
       watering,
       price,
-      divboutons
+      divboutons,
     );
 
     article.appendChild(div);
@@ -129,7 +142,14 @@ function diplayCards(array) {
 function searching() {
   recherche.addEventListener("input", () => {
     const searchResult = data.filter((element) =>
-      element.name.toLowerCase().includes(recherche.value.toLowerCase())
+      element.name
+        .toLowerCase()
+        .includes(
+          recherche.value.toLowerCase() ||
+            element.scientificName
+              .toLowerCase()
+              .includes(recherche.value.toLowerCase()),
+        ),
     );
 
     diplayCards(searchResult);
@@ -146,80 +166,69 @@ function filtering() {
 
     if (filter.value == "filtrer") {
       diplayCards(filteredData);
-
     } else if (filter.value == "nomaz") {
       const filteraz = filteredData.sort((a, b) =>
-        a.name.localeCompare(b.name)
+        a.name.localeCompare(b.name),
       );
 
       diplayCards(filteraz);
-
     } else if (filter.value == "nomza") {
       const filterza = filteredData.sort((a, b) =>
-        b.name.localeCompare(a.name)
+        b.name.localeCompare(a.name),
       );
 
       diplayCards(filterza);
-
     } else if (filter.value == "prixcroissant") {
       const prixcroissant = filteredData.sort(
-        (a, b) => Number(a.price) - Number(b.price)
+        (a, b) => Number(a.price) - Number(b.price),
       );
 
       diplayCards(prixcroissant);
-
     } else if (filter.value == "prixdecroissant") {
       const prixdecroissant = filteredData.sort(
-        (a, b) => Number(b.price) - Number(a.price)
+        (a, b) => Number(b.price) - Number(a.price),
       );
 
       diplayCards(prixdecroissant);
-
     } else if (filter.value == "planteornementale") {
       const plantOrmentale = filteredData.filter(
-        (element) => element.category == "Plante ornementale"
+        (element) => element.category == "Plante ornementale",
       );
 
       diplayCards(plantOrmentale);
-
     } else if (filter.value == "plantedinterieur") {
       const plantDinterieur = filteredData.filter(
-        (element) => element.category == "Plante d'intérieur"
+        (element) => element.category == "Plante d'intérieur",
       );
 
       diplayCards(plantDinterieur);
-
     } else if (filter.value == "aromatique") {
       const plantAromatique = filteredData.filter(
-        (element) => element.category == "Aromatique"
+        (element) => element.category == "Aromatique",
       );
 
       diplayCards(plantAromatique);
-
     } else if (filter.value == "arbrefruitier") {
       const arbreFruitier = filteredData.filter(
-        (element) => element.category == "Arbre fruitier"
+        (element) => element.category == "Arbre fruitier",
       );
 
       diplayCards(arbreFruitier);
-
     } else if (filter.value == "succulente") {
       const succulente = filteredData.filter(
-        (element) => element.category == "Succulente"
+        (element) => element.category == "Succulente",
       );
 
       diplayCards(succulente);
-
     } else if (filter.value == "quantiteenstoquecroissant") {
       const quantiteenstoquecroissant = filteredData.sort(
-        (a, b) => a.quantity - b.quantity
+        (a, b) => a.quantity - b.quantity,
       );
 
       diplayCards(quantiteenstoquecroissant);
-
     } else if (filter.value == "quantiteenstoquedecroissant") {
       const quantiteenstoquedecroissant = filteredData.sort(
-        (a, b) => b.quantity - a.quantity
+        (a, b) => b.quantity - a.quantity,
       );
 
       diplayCards(quantiteenstoquedecroissant);
@@ -284,9 +293,7 @@ modifierPlant.addEventListener("click", (e) => {
     price: editFormContainer.price.value,
   };
 
-  const originalObjet = data.find(
-    (element) => element.id == editedItem.id
-  );
+  const originalObjet = data.find((element) => element.id == editedItem.id);
 
   originalObjet.name = newObjet.name;
   originalObjet.scientificName = newObjet.scientificName;
@@ -352,3 +359,48 @@ form.addEventListener("submit", (e) => {
 
   formValidation();
 });
+
+// ============ WEATHER =============
+const weatherInput = document.getElementById("wehater-input");
+const weatherBouton = document.getElementById("weather-bouton");
+function getCity() {
+  let ville;
+  weatherBouton.addEventListener("click", () => {
+    ville = weatherInput.value;
+    let url = `https://geocoding-api.open-meteo.com/v1/search?name=${ville}&count=1&language=en&format=json`;
+    console.log(url);
+    fetch(url)
+      .then((response) => response.json())
+      .then((data) => {
+        let request = data.results;
+        console.log(request);
+        getWeather(request[0].latitude, request[0].longitude);
+      });
+  });
+}
+getCity();
+
+function getWeather(latitude, longitude) {
+  console.log(latitude, longitude);
+  const forecastUrl = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,wind_speed_10m,rain`;
+  fetch(forecastUrl)
+    .then((response) => response.json())
+    .then((data) => {
+      let forecast = data.current;
+      displayWeather(forecast);
+    });
+}
+function displayWeather(forecast) {
+  const degree = document.getElementById("degree");
+  degree.textContent = forecast.temperature_2m;
+  const weatherTime = document.getElementById("weather-time");
+  weatherTime.textContent = forecast.time.replace("T", " ");
+  const precipations = document.getElementById("rain");
+  const laPrecipation = document.getElementById("precipations");
+  laPrecipation.classList.remove("hidden");
+  precipations.textContent = forecast.rain;
+  const leVent = document.getElementById("vent");
+  const vitesseDuVent = document.getElementById("la-vitesse-du-vent");
+  vitesseDuVent.classList.remove("hidden");
+  leVent.textContent = forecast.wind_speed_10m;
+}
