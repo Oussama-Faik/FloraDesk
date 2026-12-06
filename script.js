@@ -1,3 +1,5 @@
+const loading = document.getElementById("loading");
+const errorMessage = document.getElementById("error-message");
 const cardscontainer = document.getElementById("cards-container");
 const recherche = document.getElementById("recherche-input");
 const filter = document.getElementById("select-filter");
@@ -15,20 +17,28 @@ let editedItem;
 // ================== GET DATA ====================
 
 async function getData() {
-  const response = await fetch("data/plants.json");
+  loading.classList.remove("hidden");
+  try {
+    const response = await fetch("data/plants.json");
 
-  if (!response.ok) throw new Error("kayn problem");
+    if (!response.ok) {
+      throw new Error("Il y a un problème");
+    }
 
-  const test = await response.json();
+    const responseData = await response.json();
 
-  data = test.plants;
-  diplayCards(data);
-  updateStats()
-  
+    data = responseData.plants;
+    diplayCards(data);
+    updateStats();
+  } catch (error) {
+    errorMessage.textContent =
+      "Un problème est survenu lors du chargement des plantes.";
+    errorMessage.classList.remove("hidden");
+  } finally {
+    loading.classList.add("hidden");
+  }
 }
-
 getData();
-
 // ================ OPEN FORM ================
 
 ajouterbouton.addEventListener("click", () => {
@@ -44,7 +54,7 @@ function ajouter(newUser) {
 
   ajouterformulaire.classList.add("hidden");
   form.reset();
-  updateStats()
+  updateStats();
 }
 
 // ============== UPDATE STATS ===================
@@ -264,7 +274,7 @@ function Supprimer() {
       data = data.filter((element) => element.id != id);
 
       diplayCards(data);
-      updateStats()
+      updateStats();
     }
   });
 }
@@ -321,7 +331,7 @@ modifierPlant.addEventListener("click", (e) => {
   divEditForm.classList.add("hidden");
 
   diplayCards(data);
-  updateStats()
+  updateStats();
 });
 
 // ================== FORM VALIDATION ================

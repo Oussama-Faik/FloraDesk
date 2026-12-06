@@ -10,25 +10,26 @@
 
 </head>
 
-<body class="flex ">
+<body class="flex">
     <aside class="w-[250px] bg-green-100 h-screen fixed left-0 top-0">
         <div class="flex justify-center pt-9 text-2xl">
             <span>🍀</span>
             <span class="text-green-600">Flora<span class="font-bold text-green-700">Desk</span></span>
         </div>
+
         <div class="flex flex-col gap-5 pt-9">
-            <button class="bg-green-500 text-white rounded-lg mx-3 py-2">
-                <span>Nombre total de références</span>
+            <button class="bg-green-500 text-white rounded-lg px-3 py-2">
+                Nombre total de références
             </button>
-            <button class="bg-green-500 text-white rounded-lg mx-3 py-2">
-                <span>Quantité globale d'unités en stock</span>
+            <button class="bg-green-500 text-white rounded-lg px-3 py-2">
+                Quantité globale d'unités en stock
             </button>
-            <button class="bg-green-500 text-white rounded-lg mx-3 py-2">
-                <span>Valeur financière totale de l'inventaire (en DH)</span>
+            <button class="bg-green-500 text-white rounded-lg px-3 py-2">
+                Valeur financière totale de l'inventaire (en DH)
             </button>
         </div>
     </aside>
-    <main class="ml-[250px] bg-gray-50 h-screen w-full px-7 ">
+    <main class="ml-[250px] bg-gray-50 h-screen w-full px-7">
         <!--Navbar-->
         <header class="grid grid-cols-4 mt-5 gap-2 pb-5">
             <div class="col-span-2">
@@ -36,8 +37,7 @@
                     class="border border-black bg-gray-100 rounded-lg w-full ">
             </div>
             <div class="flex">
-                <select name="filtrer" id="select-filter"
-                    class="border border-black rounded-lg flex justify-self-start">
+                <select id="select-filter" name="filtrer" class="border border-black rounded-lg w-full p-2">
                     <option value="filtrer">filtrer</option>
                     <option value="categorie">categorie :</option>
                     <option value="planteornementale">Plante ornementale</option>
@@ -60,14 +60,18 @@
                 <button id="ajouter-bouton"
                     class="bg-green-500 rounded-lg text-white px-3 py-2"><span>Ajouter</span></button>
             </div>
+            </div>
         </header>
         <!--Weather-->
         <div class="bg-blue-500 rounded-xl p-4 w-80 shadow-lg w-full mb-5">
             <div class="p-2 mb-2">
                 <div class="text-center">
                     <input id="wehater-input" type="text" placeholder="entrer une ville"
-                        class="border border-white text-white">
-                    <button id="weather-bouton" class="bg-green-600 rounded-lg text-white">rechercher</button>
+                        class="border border-white text-white rounded-lg p-2 w-full sm:w-auto">
+
+                    <button id="weather-bouton" class="bg-green-600 rounded-lg text-white px-4 py-2">
+                        rechercher
+                    </button>
                 </div>
                 <div class="text-center">
                     <span id="weather-time" class=" text-white"></span>
@@ -114,6 +118,10 @@
                 <span id="finance" class="self-center">cc</span>
             </div>
         </div>
+        <!--Loading-->
+        <p id="loading" class="hidden">Chargement des plantes...</p>
+        <!--Error Message-->
+        <p id="error-message" class="text-red-500 hidden"></p>
         <!--Cards-->
         <div id="cards-container" class="grid grid-cols-3 gap-4">
 
